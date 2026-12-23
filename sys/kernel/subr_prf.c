@@ -599,5 +599,5 @@ panic(char *s)
         panicstr = s;
     }
     printf ("panic: %s\n", s);
-    boot (rootdev, bootopt);
+    hal_boot (rootdev, bootopt);
 }

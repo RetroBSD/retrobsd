@@ -177,7 +177,7 @@ button1_pressed()
  * Machine dependent startup code
  */
 void
-startup()
+pic32_startup()
 {
     extern void _etext(), _exception_base_();
     extern unsigned __data_start;
@@ -525,7 +525,7 @@ void kconfig()
  * Sit and wait for something to happen...
  */
 void
-idle()
+pic32_idle()
 {
     /* Indicate that no process is running. */
     noproc = 1;
@@ -541,7 +541,7 @@ idle()
 }
 
 void
-boot(dev_t dev, int howto)
+pic32_boot(dev_t dev, int howto)
 {
     if ((howto & RB_NOSYNC) == 0 && waittime < 0 && bfreelist[0].b_forw) {
         register struct fs *fp;
@@ -659,7 +659,7 @@ boot(dev_t dev, int howto)
  * every next clock cycle, i.e. at rate CPU_KHZ/2 per millisecond.
  */
 void
-udelay(u_int usec)
+pic32_udelay(unsigned usec)
 {
     unsigned now = mips_read_c0_register(C0_COUNT, 0);
     unsigned final = now + usec * (CPU_KHZ / 1000) / 2;
@@ -676,7 +676,7 @@ udelay(u_int usec)
 /*
  * Control LEDs, installed on the board.
  */
-void led_control(int mask, int on)
+void pic32_led_control(int mask, int on)
 {
 #ifdef LED_SWAP_PORT
     if (mask & LED_SWAP) {       /* Auxiliary */
@@ -775,38 +775,6 @@ strlen(const char *s)
     while (*s++ != '\0')
         ;
     return s - s0 - 1;
-}
-
-/*
- * Return 0 if a user address is valid.
- * There are two memory regions allowed for user: flash and RAM.
- */
-int
-baduaddr(caddr_t addr)
-{
-    if (addr >= (caddr_t) USER_FLASH_START &&
-        addr < (caddr_t) USER_FLASH_END)
-        return 0;
-    if (addr >= (caddr_t) USER_DATA_START &&
-        addr < (caddr_t) USER_DATA_END)
-        return 0;
-    return 1;
-}
-
-/*
- * Return 0 if a kernel address is valid.
- * There is only one memory region allowed for kernel: RAM.
- */
-int
-badkaddr(caddr_t addr)
-{
-    if (addr >= (caddr_t) KERNEL_DATA_START &&
-        addr < (caddr_t) KERNEL_DATA_END)
-        return 0;
-    if (addr >= (caddr_t) KERNEL_FLASH_START &&
-        addr < (caddr_t) KERNEL_FLASH_START + FLASH_SIZE)
-        return 0;
-    return 1;
 }
 
 /*

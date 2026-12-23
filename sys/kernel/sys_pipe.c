@@ -280,12 +280,8 @@ pipe()
         iput (ip);
         return;
     }
-#ifdef __mips__
-    /* Move a secondary return value to register $v1. */
-    u.u_frame [FRAME_R3] = u.u_rval;
-#else
-#error "pipe return value for unknown architecture"
-#endif
+    /* Pass the read descriptor as the secondary return value. */
+    hal_set_secondary_retval(u.u_rval);
     u.u_rval = r;
     wf->f_flag = FWRITE;
     rf->f_flag = FREAD;

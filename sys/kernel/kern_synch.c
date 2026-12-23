@@ -460,7 +460,7 @@ loop:
      */
     p = pp;
     if (p == NULL) {
-        idle();
+        hal_idle();
         goto loop;
     }
     if (pq)

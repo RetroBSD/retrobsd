@@ -32,7 +32,7 @@ void power_switch_check()
     if (psCounter == 20) {
         if (countdown == 0) {
             printf("power: powering off\n");
-            boot(0,RB_HALT | RB_POWEROFF);
+            hal_boot(0,RB_HALT | RB_POWEROFF);
         }
 
         psCounter = 0;

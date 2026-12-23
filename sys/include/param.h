@@ -68,6 +68,10 @@
 
 #include <sys/types.h>
 
+#ifdef KERNEL
+#include <sys/hal.h>
+#endif
+
 /*
  * File system parameters and macros.
  *

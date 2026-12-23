@@ -104,7 +104,7 @@ procxmt()
     case PT_WRITE_U:
         i = (int)ipc.ip_addr;
         p = (int*)&u + i/sizeof(int);
-        for (i=0; i<FRAME_WORDS; i++)
+        for (i=0; i<hal_frame_words(); i++)
             if (p == &u.u_frame[i])
                 goto ok;
         goto error;
@@ -115,12 +115,12 @@ ok:
     /* set signal and continue */
     /* one version causes a trace-trap */
     case PT_STEP:
-        /* Use Status.RP bit to indicate a single-step request. */
-        u.u_frame [FRAME_STATUS] |= ST_RP;
+        /* Request single-step execution. */
+        hal_frame_step();
         /* FALL THROUGH TO ... */
     case PT_CONTINUE:
         if ((int)ipc.ip_addr != 1)
-            u.u_frame [FRAME_PC] = (int)ipc.ip_addr;
+            hal_frame_set_pc((int)ipc.ip_addr);
         if (ipc.ip_data > NSIG)
             goto error;
         u.u_procp->p_ptracesig = ipc.ip_data;

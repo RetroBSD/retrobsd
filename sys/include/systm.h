@@ -33,6 +33,8 @@
  */
 #include "conf.h"
 
+#include <sys/hal.h>
+
 extern int securelevel;         /* system security level */
 
 extern const char version[];    /* system version */
@@ -111,8 +113,6 @@ void cninit (void);
 void cnidentify (void);
 void cnputc (char c);
 int cngetc (void);
-int baduaddr (caddr_t addr);        /* detect bad user address */
-int badkaddr (caddr_t addr);        /* detect bad kernel address */
 
 int strncmp (const char *s1, const char *s2, size_t n);
 void bzero (void *s, size_t nbytes);
@@ -124,11 +124,9 @@ int ffs (u_long i);         /* find the index of the lsb set bit */
 void insque (void *element, void *pred);
 void remque (void *element);
 
-void startup (void);                /* machine-dependent startup code */
 int chrtoblk (dev_t dev);           /* convert from character to block device number */
 int isdisk (dev_t dev, int type);   /* determine if a device is a disk */
 int iskmemdev (dev_t dev);          /* identify /dev/mem and /dev/kmem */
-void boot (dev_t dev, int howto);
 
 /*
  * Copy data from kernel space fromaddr to user space address toaddr.

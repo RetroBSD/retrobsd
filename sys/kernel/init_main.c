@@ -105,7 +105,7 @@ main()
     register struct fs *fs = NULL;
     int s __attribute__((unused));
 
-    startup();
+    hal_startup();
     printf ("\n%s", version);
     kconfig();
 
@@ -143,7 +143,7 @@ main()
     bhinit();
     binit();
     nchinit();
-    clkstart();
+    hal_clkstart();
 
     pipedev = rootdev;
 

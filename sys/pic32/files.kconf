@@ -6,6 +6,7 @@ kernel/exec_conf.c              standard
 kernel/exec_elf.c               standard
 kernel/exec_script.c            standard
 kernel/exec_subr.c              standard
+kernel/hal.c                   standard
 kernel/init_main.c              standard
 kernel/init_sysent.c            standard
 kernel/kern_clock.c             standard
@@ -59,6 +60,7 @@ pic32/clock.c                   standard
 pic32/cons.c                    standard
 pic32/devsw.c                   standard
 pic32/exception.c               standard
+pic32/hal_pic32.c               standard
 pic32/machdep.c                 standard
 pic32/mem.c                     standard
 pic32/signal.c                  standard

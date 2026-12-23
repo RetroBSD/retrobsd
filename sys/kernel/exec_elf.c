@@ -110,7 +110,8 @@ exec_elf_check(struct exec_params *epp)
             return ENOEXEC;
     if (epp->hdr.elf.e_type != ET_EXEC)
         return ENOEXEC;
-    if (epp->hdr.elf.e_machine != EM_MIPS || epp->hdr.elf.e_version != EV_CURRENT)
+    if (epp->hdr.elf.e_machine != hal_elf_machine() ||
+        epp->hdr.elf.e_version != EV_CURRENT)
         return ENOEXEC;
     if (epp->hdr.elf.e_phentsize != sizeof(struct elf_phdr) || epp->hdr.elf.e_phoff == 0 || epp->hdr.elf.e_phnum == 0)
         return ENOEXEC;
